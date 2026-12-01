@@ -2,9 +2,9 @@ import { createApp } from "./app";
 import { pool } from "./config/database";
 import { env } from "./config/env";
 import { logger } from "./config/logger";
-import { authService } from "./modules/service/auth.service";
-import { bidService } from "./modules/service/bids.service";
-import { listingService } from "./modules/service/listing.service";
+import { authService } from "./modules/auth/auth.service";
+import { bidService } from "./modules/bids/bids.service";
+import { listingService } from "./modules/listing/listing.service";
 
 const app = createApp();
 const server = app.listen(env.PORT, () => {

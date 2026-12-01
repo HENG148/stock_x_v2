@@ -22,6 +22,13 @@
       "when": 1795160974412,
       "tag": "0002_sudden_wallop",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796097173958,
+      "tag": "0003_dizzy_the_call",
+      "breakpoints": true
     }
   ]
 }

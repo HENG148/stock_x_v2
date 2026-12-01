@@ -10,7 +10,7 @@ import {
 } from 'drizzle-orm/pg-core';
 import { users } from './user.schema.js';
 
-export const NOTIFICATION_TYPES = ['new_order', 'new_bid', 'new_product', 'discount'] as const;
+export const NOTIFICATION_TYPES = ['new_order', 'new_bid', 'new_product', 'discount', "order_update"] as const;
 export const notificationTypeEnum = pgEnum('notification_type', NOTIFICATION_TYPES);
 
 export const notifications = pgTable(

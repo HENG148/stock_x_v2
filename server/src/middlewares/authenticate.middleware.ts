@@ -1,7 +1,7 @@
 import { RequestHandler } from "express";
 import { env } from "../config/env";
 import { AppError } from "../shared/error/app-error";
-import { authService,} from "../modules/service/auth.service";
+import { authService,} from "../modules/auth/auth.service";
 
 /** Resolves the session cookie into req.user. Authentication only; no role checks here. */
 export const authenticate: RequestHandler = async (req, _res, next) => {
