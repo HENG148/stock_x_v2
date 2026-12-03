@@ -1,0 +1,16 @@
+export const NAV_LINKS = [
+  { label: "All", href: "/browse" },
+  { label: "Brands", href: "/browse/brands" },
+  { label: "Trending", href: "/browse/trending" },
+  { label: "New", href: "/browse/new" },
+  { label: "Deals", href: "/browse/deals", accent: true },
+  { label: "Men", href: "/browse/men" },
+  { label: "Women", href: "/browse/women" },
+  { label: "Sneaker", href: "/browse/sneakers" },
+  { label: "Shoes", href: "/browse/shoes" },
+  { label: "Apparel", href: "/browse/apparel" },
+  { label: "Accessories", href: "/browse/accessories" },
+  { label: "Collectibles", href: "/browse/collectibles" },
+  { label: "Trading Cards", href: "/browse/trading_card" },
+  { label: "More", href: "/browse/more" },
+]
