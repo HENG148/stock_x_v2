@@ -1,6 +1,8 @@
 import { BannerCarousel } from "@/src/components/carousel";
 import { Banner } from "@/src/components/banner-slide";
 import Recommend from "@/src/components/section/recommendSection";
+import Trending from "@/src/components/section/trendingSection";
+import { PopularBrands } from "@/src/components/section/popularBrand";
 
 const banners: Banner[] = [
   {
@@ -20,6 +22,8 @@ export default function Home() {
     <>
       <BannerCarousel banners={banners} />
       <Recommend />
+      <Trending />
+      <PopularBrands />
     </>
   )
 }

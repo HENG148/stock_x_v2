@@ -5,7 +5,7 @@ import { productService } from "../services/products.service";
 export function useRecommendProducts() {
   return useQuery({
     queryKey: productKeys.recommended(),
-    queryFn: productService.recommended,
+    queryFn: ({ signal }) => productService.recommended(signal),
     staleTime: 5 * 60_000,
-  })
-};
+  });
+}

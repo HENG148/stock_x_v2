@@ -13,7 +13,6 @@ import { FormButton } from "@/src/components/ui/formButton";
 
 type FieldErrors = Partial<Record<keyof LoginInput, string>>;
 
-// ASSUMPTION: 401 = wrong credentials, 429 = rate limited, errors carry { message }
 function loginErrorMessage(error: unknown): string {
   if (!(error instanceof ApiError)) return "Can't reach the server. Check your connection and try again.";
   if (error.status === 401) return "Invalid email or password.";
