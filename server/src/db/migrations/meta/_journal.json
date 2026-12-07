@@ -29,6 +29,13 @@
       "when": 1796097173958,
       "tag": "0003_dizzy_the_call",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796625239169,
+      "tag": "0004_curly_pet_avengers",
+      "breakpoints": true
     }
   ]
 }
