@@ -12,7 +12,7 @@ interface RequestOptions {
 export interface Pagination {
   page: number;
   limit: number;
-  tota: number;
+  total: number;
   totalPages: number;
 }
 
