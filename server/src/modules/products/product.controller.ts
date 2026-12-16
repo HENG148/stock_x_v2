@@ -24,7 +24,7 @@ export class ProductController {
 
   update = async (req: Request, res: Response): Promise<void> => {
     const { id } = req.validated?.params as { id: string }
-    const body = req.validated?.params as UpdateProductBody;
+    const body = req.validated?.body as UpdateProductBody;
     sendSuccess(res, await this.service.update(id, body));
   }
 

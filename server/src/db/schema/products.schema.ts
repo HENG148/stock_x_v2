@@ -12,10 +12,7 @@ import {
 } from 'drizzle-orm/pg-core';
 import { categories } from './category.schema.js';
 
-/**
- * Catalogue entry only. Market data (lowest ask, highest bid, last sale) is derived from
- * listings, bids and orders instead of being stored here, and per-item stock lives on listings.
- */
+
 export const products = pgTable(
   'products',
   {

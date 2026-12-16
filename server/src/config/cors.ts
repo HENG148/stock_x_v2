@@ -10,5 +10,5 @@ export const corsOptions: CorsOptions = {
     callback(null, false);
   },
   credentials: true,
-  methods: ["GET", "POST", "PUT", "PATH", "DELETE", "OPTIONS"]
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
 }

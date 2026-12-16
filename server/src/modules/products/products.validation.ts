@@ -2,6 +2,7 @@ import z from "zod";
 import { booleanQuerySchema, moneySchema, paginationQuerySchema, searchQuerySchema, slugSchema, sortQuerySchema } from "../../shared/validators/common";
 
 export const PRODUCT_SORT_FIELDS = ["createdAt", "name", "retailPrice"] as const;
+export const PRODUCT_SECTIONS = ["all", "recommended", "trending", "new_arrivals"] as const;
 
 export const listProductsQuerySchema = paginationQuerySchema
   .extend(searchQuerySchema.shape)
@@ -28,14 +29,14 @@ const productFields = {
   sku: z.string().trim().min(1).max(100).nullable(),
   description: z.string().trim().max(5000).nullable(),
   retailPrice: moneySchema,
-  imageUrl: z.url().max(500).nullable(),
+  imageUrl: z.url({ protocol: /^https?$/ }).max(500).nullable(),
   categoryId: z.uuid().nullable(),
   isFeatured: z.boolean(),
   featuredUntil: z.iso
     .datetime({ offset: true })
     .transform((value) => new Date(value))
     .nullable(),
-  section: z.string().trim().min(1).max(50),
+  section: z.enum(PRODUCT_SECTIONS),
 };
 
 export const createProductSchema = z
@@ -52,7 +53,11 @@ export const createProductSchema = z
     featuredUntil: productFields.featuredUntil.optional(),
     section: productFields.section.optional(),
   })
-  .strict();
+  .strict()
+  .refine((value) => value.featuredUntil == null || value.isFeatured === true, {
+    message: 'featuredUntil requires isFeatured to be true',
+    path: ['featuredUntil'],
+  });
 
 export const updateProductSchema = z
   .object({

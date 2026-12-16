@@ -1,11 +1,16 @@
 import { AppError } from "../../shared/error/app-error";
-import { UpdateCategoryInput } from "../category/category.types";
 import { CreateProductInput, ListProductsFilter, ProductDetailDto, ProductDto, UpdateProductInput } from "./products.type";
 import { isForeignKeyViolation, isUniqueViolation } from "../../utils/db-error";
 import { generateUniqueSlug } from "../../utils/slug";
 import { productRepository, ProductRepository } from "./products.repository";
 
 const DUPLICATE_MESSAGE = "A product with this slug or SKU already exists";
+const FEATURED_DEFAULT_DAYS = 14;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function defaultFeaturedUntil(): Date {
+  return new Date(Date.now() + FEATURED_DEFAULT_DAYS * DAY_MS);
+}
 
 export class ProductService {
   constructor(private readonly repo: ProductRepository = productRepository) { }
@@ -39,8 +44,13 @@ export class ProductService {
       )
     }
 
+    const featuredUntil =
+      input.isFeatured && input.featuredUntil === undefined
+        ? defaultFeaturedUntil()
+        : input.featuredUntil;
+
     try {
-      const id = await this.repo.create({ ...input, slug });
+      const id = await this.repo.create({ ...input, featuredUntil, slug });
       return await this.requireById(id);
     } catch (err) {
       if (isUniqueViolation(err)) throw AppError.conflict(DUPLICATE_MESSAGE);
@@ -61,8 +71,14 @@ export class ProductService {
       throw AppError.conflict("A product with this slug already exists");
     }
 
+    const promoting =
+      input.isFeatured === true && input.featuredUntil === undefined && !current.isFeatured;
+    const patch: UpdateProductInput = promoting
+      ? { ...input, featuredUntil: defaultFeaturedUntil() }
+      : input;
+
     try {
-      await this.repo.update(id, input);
+      await this.repo.update(id, patch);
     } catch (err) {
       if (isUniqueViolation(err)) throw AppError.conflict(DUPLICATE_MESSAGE);
       throw err;
