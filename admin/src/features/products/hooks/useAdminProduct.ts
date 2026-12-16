@@ -7,6 +7,7 @@ import { productsService } from "../service/products.service";
 export const productKeys = {
   all: ["admin-products"] as const,
   list: (query: ProductListQuery) => [...productKeys.all, "list", query] as const,
+  detail: (slug: string) => [...productKeys.all, "detail", slug] as const,
 };
 
 export function useAdminProducts(query: ProductListQuery) {

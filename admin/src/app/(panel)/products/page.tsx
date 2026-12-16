@@ -1,4 +1,4 @@
-import ProductsTable from "@/src/features/products/components/productsTable";
+import { ProductsTable } from "@/src/features/products/components/productsTable";
 import Link from "next/link";
 
 export const instant = false;

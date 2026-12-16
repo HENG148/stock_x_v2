@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-const LINKS = [{ href: "/products", label: "Products" }];
+import { LINKS } from "@/src/constants/navigation";
 
 export function AdminSidebar() {
   const pathname = usePathname();

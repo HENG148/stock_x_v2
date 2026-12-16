@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { SECTION_VALUES } from "./constants";
-import type { CreateProductInput, FormErrors, ProductFormValues } from "./types";
+import type { FormErrors, ProductFormValues } from "./types";
 
 export const EMPTY_FORM: ProductFormValues = {
   name: "",
@@ -52,21 +52,4 @@ export function toFormErrors(error: z.ZodError): FormErrors {
     }
   }
   return errors;
-}
-
-export function toCreateInput(values: ProductFormValues): CreateProductInput {
-  return {
-    name: values.name,
-    retailPrice: values.retailPrice,
-    brand: values.brand || null,
-    sku: values.sku || null,
-    description: values.description || null,
-    imageUrl: values.imageUrl || null,
-    categoryId: values.subcategoryId || values.categoryId || null,
-    section: values.section,
-    isFeatured: values.isFeatured,
-    ...(values.isFeatured && values.featuredUntil
-      ? { featuredUntil: new Date(values.featuredUntil).toISOString() }
-      : {}),
-  };
 }

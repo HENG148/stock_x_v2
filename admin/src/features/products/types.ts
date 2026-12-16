@@ -1,4 +1,4 @@
-import { ProductSection } from "./constants";
+import type { ProductSection } from "./constants";
 
 export interface ProductCategory {
   id: string;
@@ -41,6 +41,10 @@ export interface CreateProductInput {
   isFeatured: boolean;
   featuredUntil?: string;
 }
+
+export type UpdateProductInput = Omit<CreateProductInput, "featuredUntil"> & {
+  featuredUntil?: string | null;
+};
 
 export interface ProductFormValues {
   name: string;

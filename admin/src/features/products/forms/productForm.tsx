@@ -3,16 +3,30 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { errorMessage } from "@/src/lib/api";
-import { FieldsProps, FormErrors, ProductFormValues } from "@/src/features/products/types";
-import { useCreateProduct } from "@/src/features/products/hooks/useCreateProducts";
-import { EMPTY_FORM, productFormSchema, toCreateInput, toFormErrors } from "@/src/features/products/products.schemas";
-import { ProductDetailsFields } from "../productDetailsFields";
-import { PromotionFields } from "../promotionsField";
+import { FieldsProps, FormErrors, ProductFormValues } from "../types";
+import { EMPTY_FORM, productFormSchema, toFormErrors } from "../products.schemas";
+import { ProductDetailsFields } from "@/src/components/productDetailsFields";
+import { PromotionFields } from "@/src/components/promotionsField";
 
-export function ProductForm() {
+interface ProductFormProps {
+  initialValues?: ProductFormValues;
+  submitLabel: string;
+  pendingLabel: string;
+  isPending: boolean;
+  error: Error | null;
+  onSubmit: (values: ProductFormValues) => void;
+}
+
+export function ProductForm({
+  initialValues = EMPTY_FORM,
+  submitLabel,
+  pendingLabel,
+  isPending,
+  error,
+  onSubmit,
+}: ProductFormProps) {
   const router = useRouter();
-  const create = useCreateProduct();
-  const [values, setValues] = useState<ProductFormValues>(EMPTY_FORM);
+  const [values, setValues] = useState<ProductFormValues>(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
 
   const change: FieldsProps["onChange"] = (key, value) => {
@@ -27,7 +41,7 @@ export function ProductForm() {
       setErrors(toFormErrors(parsed.error));
       return;
     }
-    create.mutate(toCreateInput(parsed.data), { onSuccess: () => router.push("/products") });
+    onSubmit(parsed.data);
   }
 
   return (
@@ -39,19 +53,19 @@ export function ProductForm() {
         <PromotionFields values={values} errors={errors} onChange={change} />
       </div>
 
-      {create.isError && (
+      {error && (
         <p role="alert" className="text-sm text-red-600">
-          {errorMessage(create.error, { 401: "Please log in again.", 403: "Your account can't add products." })}
+          {errorMessage(error, { 401: "Please log in again.", 403: "Your account can't change products." })}
         </p>
       )}
 
       <div className="flex items-center gap-3 pb-8">
         <button
           type="submit"
-          disabled={create.isPending}
+          disabled={isPending}
           className="cursor-pointer rounded-lg bg-gray-900 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gray-700 disabled:opacity-50"
         >
-          {create.isPending ? "Saving..." : "Add product"}
+          {isPending ? pendingLabel : submitLabel}
         </button>
         <button
           type="button"

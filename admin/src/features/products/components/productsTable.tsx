@@ -1,13 +1,13 @@
-"use client"
+"use client";
 
-import { FormEvent, useState } from 'react'
-import { ProductSection, SECTION_INFO } from '../constants';
-import { Product } from '../types';
-import { useAdminProducts } from '../hooks/useAdminProduct';
-import Image from 'next/image';
-import Link from 'next/link';
-import { errorMessage } from '@/src/lib/api';
-import { formatPrice } from '@/src/utils/formatPrice';
+import { useState, type FormEvent } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { errorMessage } from "@/src/lib/api";
+import { formatPrice } from "@/src/utils/formatPrice";
+import { SECTION_INFO, type ProductSection } from "../constants";
+import type { Product } from "../types";
+import { useAdminProducts } from "../hooks/useAdminProduct";
 
 function sectionLabel(section: string): string {
   return section in SECTION_INFO ? SECTION_INFO[section as ProductSection].label : section;
@@ -18,28 +18,24 @@ function featuredLabel(product: Product): string {
   if (!product.featuredUntil) return "Featured";
   const until = new Date(product.featuredUntil);
   if (until.getTime() <= Date.now()) return "Expired";
-  return `Until ${until.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric"
-  })}`;
+  return `Until ${until.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
 }
 
-export default function ProductsTable() {
+export function ProductsTable() {
   const [draft, setDraft] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const { data, isLoading, isError, error, isFetching } = useAdminProducts({
     search: search || undefined,
-    page
+    page,
   });
 
-  function submit(event: FormEvent<HTMLElement>) {
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSearch(draft.trim());
     setPage(1);
   }
-  
+
   return (
     <div className="space-y-4">
       <form onSubmit={submit} className="flex gap-2">
@@ -74,6 +70,7 @@ export default function ProductsTable() {
                 <th className="px-4 py-3 font-semibold">Retail price</th>
                 <th className="px-4 py-3 font-semibold">Section</th>
                 <th className="px-4 py-3 font-semibold">Featured</th>
+                <th className="px-4 py-3 font-semibold"><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody>
@@ -96,6 +93,11 @@ export default function ProductsTable() {
                   <td className="px-4 py-3 text-gray-900">{formatPrice(product.retailPrice)}</td>
                   <td className="px-4 py-3 text-gray-700">{sectionLabel(product.section)}</td>
                   <td className="px-4 py-3 text-gray-700">{featuredLabel(product)}</td>
+                  <td className="px-4 py-3 text-right">
+                    <Link href={`/products/${product.slug}/edit`} className="font-semibold text-gray-900 underline">
+                      Edit
+                    </Link>
+                  </td>
                 </tr>
               ))}
             </tbody>
