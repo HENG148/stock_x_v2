@@ -13,7 +13,7 @@ export interface NewVerification {
   createdAt: Date;
 }
 
-export interface VerificationRepo {
+export interface VerificationType {
   create(input: NewVerification): Promise<VerificationRecord>;
   findLatestByEmail(email: string): Promise<VerificationRecord | undefined>;
   countCreatedSince(email: string, since: Date): Promise<number>;

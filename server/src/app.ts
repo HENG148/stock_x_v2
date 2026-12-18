@@ -18,6 +18,7 @@ import { ListingRoute } from "./modules/listing/listing.route";
 import { bidsRoute } from "./modules/bids/bids.route";
 import { watchlistRoute } from "./modules/watchlists/watchlist.route";
 import { notificationRoutes } from "./modules/notification/notification.route";
+import { overviewRoute } from "./modules/overview/overview.route";
 
 export function createApp(): Express {
   const app = express();
@@ -40,6 +41,7 @@ export function createApp(): Express {
   v1.use("/bids", bidsRoute);
   v1.use("/watchlist", watchlistRoute)
   v1.use("/notification", notificationRoutes)
+  v1.use("/admin/overview", overviewRoute)
   app.use('/api/v1', v1);
 
   app.use(notFoundHandler);

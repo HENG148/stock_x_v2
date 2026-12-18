@@ -1,19 +1,21 @@
 import { Request, Response} from "express"
 import { VerificationService } from "./verification.service";
-import { sendCodeBodySchema, verifyCodeBodySchema } from "./verification.validation";
+import { SendCodeBody, VerifyCodeBody } from "./verification.validation";
+import { sendSuccess } from "../../utils/response";
+import { verificationService } from "./verification.module";
 
-export function verificationController(service: VerificationService) {
-  return {
-    sendCode: async (req: Request, res: Response): Promise<void> => {
-      const { email } = sendCodeBodySchema.parse(req.body);
-      res.status(202).json(await service.sendCode(email));
-    },
+export const verificationController = (service: VerificationService) => ({
+  async sendCode (req: Request, res: Response) {
+    const { email } = req.validated?.body as SendCodeBody;
+    const data = await verificationService.sendCode(email);
+    sendSuccess(res, data, 202)
+  },
 
-    verifyCode: async (req: Request, res: Response): Promise<void> => {
-      const { email, code } = verifyCodeBodySchema.parse(req.body);
-      res.status(200).json(await service.verifyCode(email, code));
-    }
+  async verifyCode (req: Request, res: Response) {
+    const { email, code } = req.validated?.body as VerifyCodeBody;
+    const data = await verificationService.verifyCode(email, code);
+    sendSuccess(res, data);
   }
-}
+})
 
 export type VerificationController = ReturnType<typeof verificationController>;

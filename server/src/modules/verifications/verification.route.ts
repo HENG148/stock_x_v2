@@ -1,6 +1,6 @@
 import { RequestHandler, Router } from "express";
-import { VerificationController } from "./verification.controller";
 import { verificationErrorHandler } from "./verification.error";
+import { VerificationController } from "./verification.controller";
 
 interface RouterOptions {
   rateLimit?: RequestHandler;

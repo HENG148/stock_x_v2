@@ -1,8 +1,12 @@
 import { createHash, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
-import { EmailSender } from ".";
-import { defaultVerificationConfig, SendCodeResult, VerificationConfig, VerificationRecord, VerificationRepo, VerifyCodeResult } from "./verification.types";
+import { defaultVerificationConfig, SendCodeResult, VerificationConfig, VerificationRecord, VerificationType, VerifyCodeResult } from "./verification.types";
 import { VerificationError } from "./verification.error";
-import { DbExecutor } from "../../config/database";
+import { db, DbExecutor } from "../../config/database";
+import { EmailSender } from "../../shared/email/email.types";
+import { VerificationRepo } from "./verification.repo";
+import { users } from "../../db/schema";
+import { eq } from "drizzle-orm";
+import { AppError } from "../../shared/error/app-error";
 
 interface VerificationDeps {
   repo: VerificationRepo;
@@ -44,6 +48,20 @@ export function createVerificationService(deps: VerificationDeps) {
     async sendCode(rawEmail: string): Promise<SendCodeResult> {
       const email = normalizeEmail(rawEmail);
       const current = now();
+
+      const [existing] = await db
+        .select({ id: users.id })
+        .from(users)
+        .where(eq(users.email, email))
+        .limit(1)
+      if (!existing) {
+        throw AppError.badRequest("An account with this email is already exist. Please log in.", [
+          {
+            path: "body.email",
+            message: "Email is already registered"
+          }
+        ])
+      }
 
       const latest = await repo.findLatestByEmail(email);
       if (latest) {
@@ -113,10 +131,6 @@ export function createVerificationService(deps: VerificationDeps) {
       return { verificationToken: token, expiresInSeconds: config.tokenTtlSeconds };
     },
 
-    /**
-     * Used by POST /auth/register, inside the same transaction that creates the user.
-     * Single use and bound to the email it was issued for.
-     */
     async consumeToken(rawEmail: string, token: string, executor?: DbExecutor): Promise<void> {
       const consumed = await repo.consumeToken(
         normalizeEmail(rawEmail),
