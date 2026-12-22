@@ -42,6 +42,7 @@ export function PopularBrands() {
                 src={brand.image}
                 alt={brand.name}
                 fill
+                unoptimized
                 className="object-contain rounded-2xl"
               />
             </div>
