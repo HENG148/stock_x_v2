@@ -1,9 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
-    "admin": { "root": "admin", "framework": "nextjs" },
-    "client": { "root": "client", "framework": "nextjs" },
-    "server": { "root": "server", "framework": "express" }
+    "admin": {
+      "root": "admin",
+      "framework": "nextjs"
+    },
+    "client": {
+      "root": "client",
+      "framework": "nextjs"
+    },
+    "server": {
+      "root": "server",
+      "framework": "express",
+      "entrypoint": "src/server.ts"
+    }
   },
   "rewrites": [
     { "source": "/api/(.*)", "destination": { "service": "server" } },
