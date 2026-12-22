@@ -21,7 +21,7 @@ export function AdminLoginForm() {
       return;
     }
     setValidationError(null);
-    login.mutate(result.data, { onSuccess: () => router.replace("/products") });
+    login.mutate(result.data, { onSuccess: () => router.replace("/dashboard") });
   };
 
   const error = validationError ?? (login.isError ? errorMessage(login.error, { 401: "Wrong email or password." }) : null);

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useCategories } from "../features/categories/hooks/useCategories";
 import { BRANDS } from "../features/products/constants";
 import { FieldsProps } from "../features/products/types";
@@ -11,6 +12,11 @@ export function ProductDetailsFields({ values, errors, onChange }: FieldsProps) 
   const { data: categories = [], isLoading, isError } = useCategories();
   const parents = categories.filter((category) => category.parentId === null);
   const children = categories.filter((category) => category.parentId === values.categoryId);
+
+  const OTHER = "__other__";
+const [customBrand, setCustomBrand] = useState(
+  values.brand !== "" && !BRANDS.some((b) => b === values.brand),
+);
 
   function handleCategory(id: string) {
     onChange("categoryId", id);
@@ -31,18 +37,37 @@ export function ProductDetailsFields({ values, errors, onChange }: FieldsProps) 
         </Field>
 
         <Field label="Brand" htmlFor="brand" error={errors.brand} hint="Pick a suggestion or type a new brand.">
-          <input
+          <select
             id="brand"
-            list="brand-options"
-            value={values.brand}
-            onChange={(e) => onChange("brand", e.target.value)}
+            value={customBrand ? OTHER : values.brand}
+            onChange={(e) => {
+              if (e.target.value === OTHER) {
+                setCustomBrand(true);
+                onChange("brand", "");
+              } else {
+                setCustomBrand(false);
+                onChange("brand", e.target.value);
+              }
+            }}
             className={INPUT_CLASS}
-          />
-          <datalist id="brand-options">
+          >
+            <option value="">No brand</option>
             {BRANDS.map((brand) => (
-              <option key={brand} value={brand} />
+              <option key={brand} value={brand}>
+                {brand}
+              </option>
             ))}
-          </datalist>
+            <option value={OTHER}>Other...</option>
+          </select>
+          {customBrand && (
+            <input
+              aria-label="New brand"
+              value={values.brand}
+              onChange={(e) => onChange("brand", e.target.value)}
+              placeholder="Type the brand name"
+              className={`${INPUT_CLASS} mt-2`}
+            />
+          )}
         </Field>
 
         <Field label="SKU" htmlFor="sku" error={errors.sku}>

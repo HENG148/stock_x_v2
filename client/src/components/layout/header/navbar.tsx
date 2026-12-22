@@ -3,8 +3,12 @@ import { NavLink } from "./navLink";
 import CategoryBar from "./categoryBar";
 import { Suspense } from "react";
 import { NavbarAccount, NavbarAccountSkeleton } from "./navbar-account";
+import { connection } from "next/server"
+import { NavSearch } from "./navSearch";
 
 export async function Navbar() {
+  await connection();
+
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b border-gray-200">
       <div className="border-b border-gray-100">
@@ -15,6 +19,9 @@ export async function Navbar() {
           >
             StockX
           </Link>
+          <div className="">
+            <NavSearch />
+          </div>
           <nav className="flex items-center gap-1 shrink-0 ml-auto">
             <NavLink href="/news">News</NavLink>
             <NavLink href="/about">About</NavLink>

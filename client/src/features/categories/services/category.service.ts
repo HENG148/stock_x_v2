@@ -9,7 +9,8 @@ export interface Category {
 
 export const categoryService = {
   async list(): Promise<Category[]> {
-    const { items } = await api<{ items: Category[] }>("/categories");
-    return items;
+    const res = await api<unknown>("/categories");
+    console.log("categories response:", res);
+    return res as Category[];
   }
 }

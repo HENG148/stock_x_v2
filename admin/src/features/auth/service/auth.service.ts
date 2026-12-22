@@ -10,5 +10,9 @@ export const authService = {
   login: (input: LoginInput) => api<void>("/auth/login", {
     method: "POST", 
     body: input
+  }),
+
+  logout: () => api<void>("/auth/logout", {
+    method: "POST"
   })
 }

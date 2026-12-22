@@ -2,9 +2,9 @@
 
 import { SECTION_INFO, SECTION_VALUES, type ProductSection } from "../features/products/constants"
 import { FieldsProps } from "../features/products/types";
-import { Field, FormCard, INPUT_CLASS } from "./field"
+import { FormCard } from "./field"
 
-export function PromotionFields({ values, errors, onChange }: FieldsProps) {
+export function PromotionFields({ values, onChange }: FieldsProps) {
   function handleSection(section: ProductSection) {
     onChange("section", section);
     if (section !== "all") onChange("isFeatured", true);
@@ -36,34 +36,6 @@ export function PromotionFields({ values, errors, onChange }: FieldsProps) {
           ))}
         </div>
       </fieldset>
-
-      {/* <div className="grid grid-cols-1 gap-4">
-        <label className="flex items-center gap-2 text-sm text-gray-900">
-          <input
-            type="checkbox"
-            checked={values.isFeatured}
-            onChange={(e) => onChange("isFeatured", e.target.checked)}
-            className="accent-gray-900"
-          />
-          Feature on the homepage
-        </label>
-
-        <Field
-          label="Featured until"
-          htmlFor="featuredUntil"
-          error={errors.featuredUntil}
-          hint="Leave blank to feature it for 14 days."
-        >
-          <input
-            id="featuredUntil"
-            type="datetime-local"
-            value={values.featuredUntil}
-            disabled={!values.isFeatured}
-            onChange={(e) => onChange("featuredUntil", e.target.value)}
-            className={INPUT_CLASS}
-          />
-        </Field>
-      </div> */}
     </FormCard>
   );
 }

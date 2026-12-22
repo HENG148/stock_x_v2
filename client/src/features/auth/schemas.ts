@@ -14,7 +14,7 @@ export const loginSchema = z.object({
 
 export const infoStepSchema = z.object({ name, email });
 export const codeStepSchema = z.object({
-  code: z.string().trim().regex(new RegExp(`^\\d{${CODE_LENGTH}`), "Enter the 6 digit code"),
+  code: z.string().trim().regex(new RegExp(`^\\d{${CODE_LENGTH}}$`), "Enter the 6 digit code"),
 });
 
 export const passwordStepSchema = z.object({ password, confirmPassword: z.string().min(1, "Confirm your password") }).refine((v) => v.password === v.confirmPassword, {

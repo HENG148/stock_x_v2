@@ -44,14 +44,6 @@ function buildGroups({ basePath, urlParams, params, categories, category }: Omit
 
   return [
     {
-      title: "Sort by",
-      options: SORT_OPTIONS.map((o) => ({
-        label: o.label,
-        href: buildHref(basePath, urlParams, { sort: o.value }),
-        active: params.sort === o.value,
-      })),
-    },
-    {
       title: "Brand",
       options: BRANDS.map((brand) => ({
         label: brand,

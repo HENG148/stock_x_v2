@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCreateProduct } from "../hooks/useCreateProducts";
-import { ProductForm } from "../forms/productForm";
+import { ProductForm } from "./productForm";
 import { toCreateInput } from "../mapper";
 import { useState } from "react";
 

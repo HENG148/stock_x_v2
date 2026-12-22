@@ -35,6 +35,32 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
+function isPagination(value: unknown): value is Pagination {
+  return (
+    isRecord(value) &&
+    typeof value.page === "number" &&
+    typeof value.limit === "number" &&
+    typeof value.total === "number" &&
+    typeof value.totalPages === "number"
+  );
+}
+
+/** Reads the message from { message }, { error: "text" } or { error: { message } }. */
+function messageFrom(detail: unknown): string {
+  if (isRecord(detail)) {
+    if (typeof detail.message === "string" && detail.message) return detail.message;
+    if (typeof detail.error === "string" && detail.error) return detail.error;
+    if (
+      isRecord(detail.error) &&
+      typeof detail.error.message === "string" &&
+      detail.error.message
+    ) {
+      return detail.error.message;
+    }
+  }
+  return "Request failed.";
+}
+
 async function request(
   path: string,
   { method = "GET", query, body, signal }: RequestOptions,
@@ -54,11 +80,7 @@ async function request(
 
   if (!res.ok) {
     const detail: unknown = await res.json().catch(() => null);
-    const message =
-      isRecord(detail) && typeof detail.message === "string" && detail.message
-        ? detail.message
-        : "Request failed.";
-    throw new ApiError(res.status, message);
+    throw new ApiError(res.status, messageFrom(detail));
   }
 
   const text = await res.text();
@@ -78,14 +100,15 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
 
 export async function apiPage<T>(path: string, options: RequestOptions = {}): Promise<Page<T>> {
   const json = await request(path, options);
-  if (!isRecord(json) || !Array.isArray(json.data) || !isRecord(json.meta)) {
+  if (!isRecord(json) || !Array.isArray(json.data) || !isPagination(json.meta)) {
     throw new ApiError(500, "Unexpected response from the server.");
   }
-  return { items: json.data as T[], pagination: json.meta as unknown as Pagination };
+  return { items: json.data as T[], pagination: json.meta };
 }
 
 export function errorMessage(err: unknown, byStatus: Record<number, string> = {}): string {
-  if (!(err instanceof ApiError)) return "Can't reach the server. Check your connection and try again.";
+  if (!(err instanceof ApiError))
+    return "Can't reach the server. Check your connection and try again.";
   const custom = byStatus[err.status];
   if (custom) return custom;
   if (err.status === 429) return "Too many attempts. Please wait a moment and try again.";

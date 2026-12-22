@@ -3,14 +3,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LINKS } from "@/src/constants/navigation";
+import { LogoutButton } from "@/src/features/auth/components/logoutButton";
 
 export function AdminSidebar() {
   const pathname = usePathname();
   
   return (
     <aside className="w-56 shrink-0 border-r border-gray-200 p-4">
-      <p className=" mb-4 px-3 text-sm font-bold text-gray-900">Admin</p>
-      <nav className="flex flex-col gap-1">
+      <Link href="/"
+        className="mb-4 px-3 text-md font-bold  text-gray-900"
+      >
+        Admin
+      </Link>
+      <nav className="flex mt-3 flex-col gap-1">
         {LINKS.map((li) => (
           <Link key={li.href}
             href={li.href}
@@ -22,6 +27,10 @@ export function AdminSidebar() {
           </Link>
         ))}
       </nav>
+
+      <div className="mt-auto border-t border-gray-200 pt-3">
+        <LogoutButton />
+      </div>
     </aside>
   )
 }

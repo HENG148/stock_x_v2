@@ -9,7 +9,6 @@ export function buildHref(basePath: string, params: UrlParams, overrides: UrlPar
   return qs ? `${basePath}?${qs}` : basePath;
 }
 
-/** Only allow in-site paths ("/sell"), never "//evil.com" or "https://...". */
 export function safeRedirectPath(value: string | null, fallback = "/"): string {
   return value && value.startsWith("/") && !value.startsWith("//") && !value.startsWith("/\\")
     ? value

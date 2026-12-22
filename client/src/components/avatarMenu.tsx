@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { clientApi } from "@/src/lib/client-api";
+import { useLogout } from "@/src/features/auth/hooks/useLogout";
 
 interface AvatarMenuProps {
   name: string;
@@ -13,9 +13,9 @@ interface AvatarMenuProps {
 
 export function AvatarMenu({ name, email, role }: AvatarMenuProps) {
   const [open, setOpen] = useState(false);
-  const [busy, setBusy] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  const logout = useLogout();
 
   useEffect(() => {
     if (!open) return;
@@ -26,16 +26,13 @@ export function AvatarMenu({ name, email, role }: AvatarMenuProps) {
     return () => document.removeEventListener("mousedown", onClick);
   }, [open]);
 
-  async function logout() {
-    setBusy(true);
-    try {
-      await clientApi<void>("/auth/logout", { method: "POST" });
-    } finally {
-      setBusy(false);
-      setOpen(false);
-      router.push("/");
-      router.refresh();
-    }
+  function handleLogout() {
+    logout.mutate(undefined, {
+      onSuccess: () => {
+        setOpen(false);
+        router.push("/");
+      },
+    });
   }
 
   const initial = (name.trim()[0] ?? "?").toUpperCase();
@@ -66,9 +63,19 @@ export function AvatarMenu({ name, email, role }: AvatarMenuProps) {
           {role === "admin" && (
             <Link href="/admin" className={itemClass} onClick={() => setOpen(false)}>Admin</Link>
           )}
-          <button type="button" disabled={busy} onClick={() => void logout()} className={`${itemClass} border-t border-gray-100 disabled:opacity-50`}>
-            {busy ? "Logging out..." : "Log out"}
+          <button
+            type="button"
+            disabled={logout.isPending}
+            onClick={handleLogout}
+            className={`${itemClass} border-t border-gray-100 disabled:opacity-50`}
+          >
+            {logout.isPending ? "Logging out..." : "Log out"}
           </button>
+          {logout.isError && (
+            <p role="alert" className="px-4 pb-2 text-xs text-red-600">
+              Couldn&apos;t log out. Please try again.
+            </p>
+          )}
         </div>
       )}
     </div>

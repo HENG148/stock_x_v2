@@ -13,6 +13,10 @@ export const authService = {
     body: input
   }),
 
+  logout: () => api<void>("/auth/logout", {
+    method: "POST"
+  }),
+
   sendCode: (input: SendCodeInput) => api<SendCodeResult>("/auth/register/send-code", {
     method: "POST",
     body: input

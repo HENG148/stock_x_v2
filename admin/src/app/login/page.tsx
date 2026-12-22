@@ -1,5 +1,4 @@
 import { AdminLoginForm } from '@/src/features/auth/components/adminLoginForm'
-import React from 'react'
 
 export default function LoginPage() {
   return (

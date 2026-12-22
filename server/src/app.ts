@@ -40,7 +40,7 @@ export function createApp(): Express {
   v1.use("/listings", ListingRoute);
   v1.use("/bids", bidsRoute);
   v1.use("/watchlist", watchlistRoute)
-  v1.use("/notification", notificationRoutes)
+  // v1.use("/notification", notificationRoutes)
   v1.use("/admin/overview", overviewRoute)
   app.use('/api/v1', v1);
 

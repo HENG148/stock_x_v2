@@ -23,16 +23,3 @@ export async function clientApi<T>(path: string, init: RequestInit = {}): Promis
   const json = JSON.parse(text) as { data?: T };
   return (json.data !== undefined ? json.data : json) as T;
 }
-
-// export async function clientApi<T>(path: string, init?: RequestInit): Promise<T> {
-//   const res = await fetch(`/api/v1${path}`, {
-//     ...init,
-//     credentials: "same-origin",
-//     headers: {
-//       "Content-Type": "application/json", ...init?.headers
-//     }
-//   });
-//   if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-//   if (res.status === 204) return undefined as T;
-//   return (await res.json()) as T;
-// }

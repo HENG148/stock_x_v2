@@ -1,12 +1,12 @@
-import { api } from "@/src/lib/api"
+import { api, apiPage } from "@/src/lib/api"
 
 interface WatchlistEntry {
   productId: string;
 }
 
 export const watchlistService = {
-  async list(): Promise<string[]>{
-    const { items } = await api<{ items: WatchlistEntry[] }>("/watchlist");
+  async list(): Promise<string[]> {
+    const { items } = await apiPage<WatchlistEntry>("/watchlist");
     return items.map((entry) => entry.productId);
   },
 

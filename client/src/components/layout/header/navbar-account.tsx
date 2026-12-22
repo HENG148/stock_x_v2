@@ -1,10 +1,15 @@
-import { getCurrentUser } from "@/src/lib/session";
-import Link from "next/link";
-import { BellButton } from "../../ui/bellButton";
-import { AvatarMenu } from "../../avatarMenu";
+"use client";
 
-export async function NavbarAccount() {
-  const user = await getCurrentUser();
+import Link from "next/link";
+import { AvatarMenu } from "@/src/components/avatarMenu";
+import { BellButton } from "@/src/components/ui/bellButton";
+import { useSession } from "@/src/features/auth/hooks/useSession";
+
+export function NavbarAccount() {
+  const { user, isLoading } = useSession();
+
+  if (isLoading) return <NavbarAccountSkeleton />;
+
   if (!user) {
     return (
       <>
@@ -21,7 +26,7 @@ export async function NavbarAccount() {
           Sign up
         </Link>
       </>
-    )
+    );
   }
 
   return (
@@ -29,7 +34,7 @@ export async function NavbarAccount() {
       <BellButton />
       <AvatarMenu name={user.name} email={user.email} role={user.role} />
     </div>
-  )
+  );
 }
 
 export function NavbarAccountSkeleton() {

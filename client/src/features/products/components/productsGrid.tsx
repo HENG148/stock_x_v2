@@ -2,19 +2,15 @@ import Link from "next/link";
 import { Product } from "../types";
 import { ProductCardSkeleton } from "./productsCardSkeleton";
 import { ProductCard } from "./productsCard";
-// import { Skeleton } from "@/components/ui/Skeleton";
-// import { ProductCard } from "@/features/products/components/ProductCard";
 
 interface ProductGridProps {
   products?: Product[];
 }
 
-const grid = "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5";
-
 export function ProductGrid({ products }: ProductGridProps) {
   if (!products) {
     return (
-      <div className={grid}>
+      <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {Array.from({ length: 10 }, (_, i) => (
           <ProductCardSkeleton key={i} />
         ))}
@@ -38,7 +34,7 @@ export function ProductGrid({ products }: ProductGridProps) {
   }
 
   return (
-    <div className={grid}>
+    <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}

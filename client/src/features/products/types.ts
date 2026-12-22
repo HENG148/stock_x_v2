@@ -4,6 +4,7 @@ export interface Product {
   id: string;
   name: string;
   slug: string;
+  retailPrice: string;
   brand: string | null;
   imageUrl: string | null;
   lowestAsk: string | null;
@@ -19,6 +20,13 @@ export interface PageInfo {
 export interface ProductList {
   items: Product[];
   pagination: PageInfo
+}
+
+interface Accordion {
+  icon: string;
+  label: string;
+  sub?: string;
+  text: string;
 }
 
 export type BrowseQuery = BrowseParams & { category?: string };
@@ -55,3 +63,22 @@ export const POPULAR_BRANDS = [
     href: "/browse/sneakers?brand=New+Balance",
   },
 ];
+
+export const ACCORDION_ITEMS: Accordion[] = [
+  {
+    icon: "🚚",
+    label: "Worry Free Purchasing",
+    text: "Every item is verified for authenticity by our team of experts before it reaches you.",
+  },
+  {
+    icon: "🛡️",
+    label: "Buyer Promise",
+    text: "If your item doesn't pass our verification, you'll get a full refund — no questions asked.",
+  },
+  {
+    icon: "⚙️",
+    label: "Our Process",
+    sub: "Condition: New",
+    text: "Items go through a rigorous multi-point inspection process to ensure they meet our standards.",
+  },
+]

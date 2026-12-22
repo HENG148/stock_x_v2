@@ -7,6 +7,8 @@ import { FieldsProps, FormErrors, ProductFormValues } from "../types";
 import { EMPTY_FORM, productFormSchema, toFormErrors } from "../products.schemas";
 import { ProductDetailsFields } from "@/src/components/productDetailsFields";
 import { PromotionFields } from "@/src/components/promotionsField";
+// import { CategoryFields } from "../components/categoriesField";
+// import { CategoryFields } from "../components/categoriesField";
 
 interface ProductFormProps {
   initialValues?: ProductFormValues;

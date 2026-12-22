@@ -1,4 +1,4 @@
-import { AddProductForm } from "@/src/features/products/components/addProductsForm";
+import { AddProductForm } from "@/src/features/products/forms/addProductsForm";
 
 export const instant = false;
 

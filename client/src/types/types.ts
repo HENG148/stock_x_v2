@@ -1,6 +1,6 @@
 export const NAV_LINKS = [
   { label: "All", href: "/browse" },
-  { label: "Brands", href: "/browse/brands" },
+  { label: "Brands", href: "/brands" },
   { label: "Trending", href: "/browse/trending" },
   { label: "New", href: "/browse/new" },
   { label: "Deals", href: "/browse/deals", accent: true },

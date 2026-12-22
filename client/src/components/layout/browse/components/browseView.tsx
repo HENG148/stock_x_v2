@@ -1,18 +1,21 @@
 "use client"
 
 import { useCategories } from "@/src/features/categories/hooks/useCategories";
-import { SortSelect } from "@/src/features/products/components/sortSelect";
+import { SortDropdown } from "@/src/features/products/components/sortDropdown";
 import { useProducts } from "@/src/features/products/hooks/useProducts";
-import { browseParamsSchema } from "@/src/features/products/schemas";
+import { browseParamsSchema, SORT_OPTIONS } from "@/src/features/products/schemas";
 import { ApiError } from "@/src/lib/api";
 import { buildHref } from "@/src/utils/buildHref";
 import { notFound, useParams, useRouter, useSearchParams } from "next/navigation";
 import { BrowseSidebar } from "./browseSidebar";
+import { ProductCard } from "@/src/features/products/components/productsCard";
+import { Pagination } from "@/src/features/products/components/pagination";
+import { PAGE_SIZE } from "@/src/features/products/services/products.service";
 
 export function BrowseView() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const { slug } = useParams<{ slug?: string }>();
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const { slug } = useParams<{ slug?: string }>()
   const params = browseParamsSchema.parse(Object.fromEntries(searchParams));
   const urlParams = Object.fromEntries([...searchParams].filter(([key]) => key !== "page"));
   const basePath = slug ? `/browse/${slug}` : "/browse";
@@ -32,21 +35,19 @@ export function BrowseView() {
   const title = params.q ? `Result for "${params.q}"` : (category?.name ?? params.brand ?? params.section ?? "All products");
 
   return (
-    <main className="mx-auto max-w-360 px-6 py-8">
-      <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <main className="mx-auto max-w-360 px-5 py-8">
+      <header className="mb-6 flex items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
           <p className="mt-0.5 min-h-5 text-sm text-gray-500">
-            {/* {data && `${data.pagination.total} ${data.pagination.total === 1 ? "product" : "products"}`} */}
             {total !== undefined && `${total} ${total === 1 ? "product" : "products"}`}
           </p>
         </div>
-        <div className="md:hidden">
-          <SortSelect
-            value={params.sort}
-            onChange={(sort) => router.push(buildHref(basePath, urlParams, { sort }))}
-          />
-        </div>
+        <SortDropdown
+          value={params.sort}
+          options={SORT_OPTIONS}
+          onChange={(sort) => router.push(buildHref(basePath, urlParams, { sort }))}
+        />
       </header>
 
       <div className="flex gap-8">
@@ -59,7 +60,25 @@ export function BrowseView() {
           hasFilters={Boolean(params.q || params.brand || params.section || slug)}
         />
         <div className="min-w-0 flex-1">
-          
+          {!data ? (
+            <p className="text-sm text-gray-500">Loading products...</p>
+          ) : data.items.length === 0 ? (
+            <p className="text-sm text-gray-500">No products match these filters.</p>
+          ) : (
+            <>
+              <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+                {data.items.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+              <Pagination
+                page={params.page ?? 1}
+                total={data.pagination.total}
+                pageSize={PAGE_SIZE}
+                hrefFor={(page) => buildHref(basePath, urlParams, { page: String(page) })}
+              />
+            </>
+          )}
         </div>
       </div>
     </main>
