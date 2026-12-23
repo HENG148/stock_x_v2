@@ -2,14 +2,21 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  // basePath: "/admin",
-  // async redirects() {
-  //   return [{
-  //     source: "/",
-  //     destination: "/admin",
-  //     basePath: false, // match "/" itself, not "/admin/"
-  //     permanent: false
-  //   }]
+  basePath: "/admin",
+  async redirects() {
+    return [{
+      source: "/",
+      destination: "/admin",
+      basePath: false, // match "/" itself, not "/admin/"
+      permanent: false
+    }]
+  },
+  // async rewrites() {
+  //   const admin = "https://YOUR-ADMIN-DOMAIN.vercel.app"; 
+  //   return [
+  //     { source: "/admin", destination: `${admin}/admin` },
+  //     { source: "/admin/:path*", destination: `${admin}/admin/:path*` },
+  //   ];
   // },
   experimental: {
     agentFeedback: true,
