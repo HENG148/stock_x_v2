@@ -2,7 +2,15 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  basePath: "/admin",
+  // basePath: "/admin",
+  // async redirects() {
+  //   return [{
+  //     source: "/",
+  //     destination: "/admin",
+  //     basePath: false, // match "/" itself, not "/admin/"
+  //     permanent: false
+  //   }]
+  // },
   experimental: {
     agentFeedback: true,
     instantInsights: {
