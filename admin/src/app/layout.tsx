@@ -19,8 +19,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${inter.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="">
+      <body className="bg-background text-foreground">
         <ThemeProvider>
           <Provider>
             {children}
