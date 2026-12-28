@@ -1,7 +1,7 @@
 "use client";
 
 import { ProductRow } from "@/src/features/products/components/productsRow";
-import RecommendLayout from "../layout/product/recommend";
+import RecommendLayout from "../layout/product/productSectionLayout";
 import { useTrendingProducts } from "@/src/features/products/hooks/useTrendingPorduct";
 
 export default function Trending() {

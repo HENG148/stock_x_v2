@@ -5,6 +5,7 @@ import { ProductDetailData } from "../details.types";
 export const PAGE_SIZE = 24;
 export const RECOMMENDED_LIMIT = 6;
 export const TRENDING_LIMIT = 6;
+export const NEWARRIVED_LIMIT = 6;
 
 const SORT_MAP = {
   newest: { sortBy: "createdAt", order: "desc" },
@@ -44,4 +45,10 @@ export const productService = {
       query: { section: "trending", featured: "true", limit: TRENDING_LIMIT },
       signal,
     }),
+  
+  newArrived: (signal?: AbortSignal) => 
+    apiPage<Product>("/new-arrived", {
+      query: { section: "newArrived", featured: "tre", limit: NEWARRIVED_LIMIT },
+      signal
+    })
 };

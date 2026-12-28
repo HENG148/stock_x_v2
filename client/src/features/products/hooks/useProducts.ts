@@ -7,6 +7,7 @@ export const productKeys = {
   list: (query: BrowseQuery) => [...productKeys.all, "list", query] as const,
   recommended: () => [...productKeys.all, "recommended"] as const,
   trending: () => [...productKeys.all, "trending"] as const,
+  newArrived: () => [...productKeys.all, "newArrived"] as const,
 };
 
 export function useProducts(query: BrowseQuery) {

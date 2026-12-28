@@ -4,11 +4,15 @@ import Link from "next/link";
 import { AvatarMenu } from "@/src/components/avatarMenu";
 import { BellButton } from "@/src/components/ui/bellButton";
 import { useSession } from "@/src/features/auth/hooks/useSession";
+import { useEffect, useState } from "react";
 
 export function NavbarAccount() {
   const { user, isLoading } = useSession();
+  const [mounted, setMounted] = useState(false);
 
-  if (isLoading) return <NavbarAccountSkeleton />;
+  useEffect(() => setMounted(true), []);
+
+  if ( !mounted || !isLoading) return <NavbarAccountSkeleton />;
 
   if (!user) {
     return (

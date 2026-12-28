@@ -11,7 +11,7 @@ export async function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b border-gray-200">
-      <div className="border-b border-gray-100">
+      <div className="border-b border-gray-100 py-3">
         <div className="max-w-360 mx-auto px-6 h-15 flex items-center gap-5">
           <Link
             href="/"

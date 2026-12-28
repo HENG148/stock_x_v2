@@ -12,17 +12,14 @@ export function BellButton() {
 
   const loadCount = useCallback(async () => {
     try {
-      // ASSUMPTION: GET /notifications/unread-count -> { count: number }
       const data = await clientApi<{ count: number }>("/notifications/unread-count");
       setUnread(data.count);
     } catch {
-      /* keep previous count */
     }
   }, []);
 
   const loadFeed = useCallback(async () => {
     try {
-      // ASSUMPTION: GET /notifications -> { items: AppNotification[] }
       const data = await clientApi<{ items: AppNotification[] }>("/notifications?limit=20");
       setItems(data.items);
     } catch {

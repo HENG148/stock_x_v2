@@ -1,5 +1,7 @@
+"use client"
+
 import { buildHref, UrlParams } from "@/src/utils/buildHref";
-import { BRANDS, BrowseParams, SORT_OPTIONS } from "../../../../features/products/schemas";
+import { BRANDS, BrowseParams } from "../../../../features/products/schemas";
 import { Category } from "../../../../features/categories/services/category.service";
 import Link from "next/link";
 

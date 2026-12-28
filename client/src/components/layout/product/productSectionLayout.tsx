@@ -11,7 +11,7 @@ interface RecommendLayoutProps {
   children: ReactNode;
 }
 
-export default function RecommendLayout({ title, tooltip, seeAllHref, children}: RecommendLayoutProps) {
+export default function ProductsSectionLayout({ title, tooltip, seeAllHref, children}: RecommendLayoutProps) {
   return (
     <>
       <section className='mx-auto max-w-350 px-6 py-5'>

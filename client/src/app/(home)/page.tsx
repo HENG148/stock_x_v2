@@ -3,6 +3,7 @@ import { Banner } from "@/src/components/banner-slide";
 import Recommend from "@/src/components/section/recommendSection";
 import Trending from "@/src/components/section/trendingSection";
 import { PopularBrands } from "@/src/components/section/popularBrand";
+import NewArrived from "@/src/components/section/newArrived";
 
 const banners: Banner[] = [
   {
@@ -24,6 +25,7 @@ export default function Home() {
       <Recommend />
       <Trending />
       <PopularBrands />
+      <NewArrived />
     </>
   )
 }

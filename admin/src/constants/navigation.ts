@@ -4,9 +4,9 @@ interface LinkType {
 }
 
 export const LINKS: LinkType[] = [
-  {href: "/dashboard", label: "Dashboard"},
+  { href: "/dashboard", label: "Dashboard" },
   { href: "/products", label: "Products" },
   { href: "/orders", label: "Orders" },
+  { href: "/analytics", label: "Analytic" },
   { href: "/setting", label: "Setting" },
-  
 ]

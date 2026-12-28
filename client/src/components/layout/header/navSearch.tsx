@@ -62,7 +62,7 @@ export function NavSearch() {
 
   return (
     <div ref={containerRef} className="relative max-w-150 flex-1">
-      <div className="flex h-10 items-center gap-2.5 rounded-lg border-[1.5px] border-transparent bg-gray-100 px-3.5 transition-all focus-within:border-gray-900 focus-within:bg-white focus-within:ring-2 focus-within:ring-gray-900/6">
+      <div className="flex h-11 items-center gap-2.5 rounded-lg border-[1.5px] border-transparent bg-gray-100 px-3.5 transition-all focus-within:border-gray-900 focus-within:bg-white focus-within:ring-2 focus-within:ring-gray-900/6">
         <svg
           width="15"
           height="15"

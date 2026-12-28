@@ -5,9 +5,9 @@ import { ReactNode } from "react";
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <AdminGuard>
-      <div className="flex min-h-screen">
+      <div className="bg-background text-foreground flex h-screen overflow-hidden">
         <AdminSidebar />
-        <main className="min-w-0 flex-1 p-6">{children}</main>
+        <main className="min-w-0 flex-1 p-6 overflow-y-auto">{children}</main>
       </div>
     </AdminGuard>
   )
