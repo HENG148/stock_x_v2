@@ -6,14 +6,16 @@ import { ProductMarket } from "@/src/features/products/components/productMarket"
 import { ShipBadge } from "../svg/shipBadge";
 import { ShareButton } from "../svg/shareButton";
 
+const TITLE_WORDS = 4;
+
 function splitName(name: string): [string, string] {
-  const [title, ...rest] = name.split("|");
-  return [title.trim(), rest.join("|").trim()];
+  const words = name.trim().split(/\s+/);
+  return [words.slice(0, TITLE_WORDS).join(" "), words.slice(TITLE_WORDS).join(" ")];
 }
 
 function ProductImage({ product }: { product: ProductDetailData }) {
   return (
-    <div className="flex aspect-square items-center justify-center rounded-xl bg-gray-50">
+    <div className="flex aspect-square items-center justify-center rounded-xl"> {/** bg-gray-50 */}
       {product.imageUrl ? (
         <img src={product.imageUrl} alt={product.name} className="h-full w-full object-contain p-8" />
       ) : (
@@ -24,7 +26,10 @@ function ProductImage({ product }: { product: ProductDetailData }) {
 }
 
 export function ProductDetail({ product }: { product: ProductDetailData }) {
-  const [title, subtitle] = splitName(product.name);
+  // A saved subtitle wins. Without one, split the name by word count.
+  const [title, subtitle] = product.subtitle
+    ? [product.name, product.subtitle]
+    : splitName(product.name);
 
   return (
     <main className="min-h-screen bg-white">
@@ -47,11 +52,12 @@ export function ProductDetail({ product }: { product: ProductDetailData }) {
               </div>
             </div>
 
-            <h1 className="mb-1 text-2xl font-bold leading-tight text-gray-900">{title}</h1>
-            {subtitle && <p className="mb-4 text-base text-gray-500">{subtitle}</p>}
+            <div className="mb-4 space-y-1">
+              <h1 className="text-2xl font-bold leading-tight text-gray-900">{title}</h1>
+              {subtitle && <p className="text-base text-gray-500">{subtitle}</p>}
+            </div>
 
             <ShipBadge />
-            {/* <MarketActions market={product.market} /> */}
             <ProductMarket market={product.market} />
             <ProductInfoAccordion />
           </div>

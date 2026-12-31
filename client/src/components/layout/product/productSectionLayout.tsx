@@ -17,7 +17,7 @@ export default function ProductsSectionLayout({ title, tooltip, seeAllHref, chil
       <section className='mx-auto max-w-350 px-6 py-5'>
         <header className='mb-6 flex items-center justify-between'>
           <div className='flex items-center gap-2'>
-            <h2 className='text-[18px] font-bold tracking-tight text-gray-900'>{title}</h2>
+            <h2 className='text-[19px] font-semibold tracking-tight text-gray-900'>{title}</h2>
             {tooltip && <InfoTooltip text={tooltip} />}
           </div>
           {seeAllHref && (

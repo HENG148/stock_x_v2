@@ -17,7 +17,7 @@ export function NavLink({ href, children }: NavLinkProps) {
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`text-[13px] font-medium no-underline px-2.5 py-1.5 rounded-md transition-colors ${
+      className={`text-[14px] font-medium no-underline px-2.5 py-1.5 rounded-md transition-colors ${
         active
           ? "bg-gray-100 text-gray-900"
           : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"

@@ -60,14 +60,14 @@ function buildGroups({ basePath, urlParams, params, categories, category }: Omit
 export function BrowseSidebar({ hasFilters, ...props }: BrowseSidebarProps) {
   return (
     <aside className="hidden w-44 shrink-0 md:block">
-      {hasFilters && (
+      {/* {hasFilters && (
         <Link
           href="/browse"
           className="mb-5 block text-xs font-semibold text-red-500 no-underline hover:text-red-700"
         >
           ✕ Clear all
         </Link>
-      )}
+      )} */}
       {buildGroups(props).map((group) => (
         <section key={group.title} className="mb-6">
           <h2 className="mb-2 text-[11px] font-bold uppercase tracking-widest text-gray-400">
@@ -79,7 +79,7 @@ export function BrowseSidebar({ hasFilters, ...props }: BrowseSidebarProps) {
                 key={href}
                 href={href}
                 aria-current={active ? "true" : undefined}
-                className={`rounded-lg px-2.5 py-1.5 text-[13px] no-underline transition-colors ${
+                className={`rounded-lg px-2.5 py-1.5 text-[14px] no-underline transition-colors ${
                   depth ? "ml-3" : ""
                 } ${active ? "bg-gray-900 font-semibold text-white" : "text-gray-600 hover:bg-gray-100"}`}
               >

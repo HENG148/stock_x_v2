@@ -10,7 +10,7 @@ export default function Recommend() {
 
   return (
     <RecommendLayout
-      title="Recommended"
+      title="Recommended For You"
       tooltip="Hand-picked product from our team"
       seeAllHref={hasMore ? "/browse?section=recommended" : undefined}
     >

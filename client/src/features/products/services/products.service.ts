@@ -3,9 +3,7 @@ import type { BrowseQuery, Product } from "../types";
 import { ProductDetailData } from "../details.types";
 
 export const PAGE_SIZE = 24;
-export const RECOMMENDED_LIMIT = 6;
-export const TRENDING_LIMIT = 6;
-export const NEWARRIVED_LIMIT = 6;
+export const SECTION_LIMIT = 6;
 
 const SORT_MAP = {
   newest: { sortBy: "createdAt", order: "desc" },
@@ -36,19 +34,31 @@ export const productService = {
 
   recommended: (signal?: AbortSignal) =>
     apiPage<Product>("/products", {
-      query: { section: "recommended", featured: "true", limit: RECOMMENDED_LIMIT },
+      query: { section: "recommended", featured: "true", limit: SECTION_LIMIT },
       signal,
     }),
 
   trending: (signal?: AbortSignal) =>
     apiPage<Product>("/products", {
-      query: { section: "trending", featured: "true", limit: TRENDING_LIMIT },
+      query: { section: "trending", featured: "true", limit: SECTION_LIMIT },
       signal,
     }),
   
   newArrived: (signal?: AbortSignal) => 
-    apiPage<Product>("/new-arrived", {
-      query: { section: "newArrived", featured: "tre", limit: NEWARRIVED_LIMIT },
+    apiPage<Product>("/products", {
+      query: { section: "new_arrivals", featured: "true", limit: SECTION_LIMIT },
+      signal
+    }),
+  
+  trendingSneakers: (signal?: AbortSignal) => 
+    apiPage<Product>("/products", {
+      query: { section: "trending_sneakers", featured: "true", limit: SECTION_LIMIT },
+      signal
+    }),
+  
+  featuredApparel: (signal?: AbortSignal) => 
+    apiPage<Product>("/products", {
+      query: { section: "featured_apparel", featured: "true", limit: SECTION_LIMIT },
       signal
     })
 };

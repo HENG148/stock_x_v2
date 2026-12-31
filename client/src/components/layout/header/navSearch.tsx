@@ -2,31 +2,22 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useCategories } from "@/src/features/categories/hooks/useCategories";
-import type { Category } from "@/src/features/categories/services/category.service";
-import { BRANDS } from "@/src/features/products/schemas";
 import { clearHistory, getHistory, removeHistory, saveHistory } from "./searchHistory";
-
-function resolveRoute(query: string, categories: Category[]): string {
-  const lower = query.toLowerCase();
-
-  const brand = BRANDS.find((b) => b.toLowerCase() === lower);
-  if (brand) return `/browse?brand=${encodeURIComponent(brand)}`;
-
-  const category = categories.find((c) => c.name.toLowerCase() === lower || c.slug === lower);
-  if (category) return `/browse/${category.slug}`;
-
-  return `/browse?q=${encodeURIComponent(query)}`;
-}
 
 export function NavSearch() {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const categories = useCategories().data ?? [];
   const [focused, setFocused] = useState(false);
   const [history, setHistory] = useState<string[]>([]);
   const [inputValue, setInputValue] = useState("");
+
+  const SHORTCUTS: Record<string, string> = {
+    shoes: "/browse/shoes",
+    sneaker: "/browse/sneaker",
+    trending: "/browse?section=trending",
+    new: "/browse?sort=newest",
+  }
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -52,8 +43,10 @@ export function NavSearch() {
     if (!query) return;
     setHistory(saveHistory(query));
     setFocused(false);
-    setInputValue("");
-    router.push(resolveRoute(query, categories));
+    setInputValue(query);
+    inputRef.current?.blur();
+    // router.push(`/search?s=${encodeURIComponent(query)}`);
+    router.push(SHORTCUTS[query.toLowerCase()] ?? `/search?s=${encodeURIComponent(query)}`);
   };
 
   const visibleHistory = inputValue

@@ -8,6 +8,8 @@ export const productKeys = {
   recommended: () => [...productKeys.all, "recommended"] as const,
   trending: () => [...productKeys.all, "trending"] as const,
   newArrived: () => [...productKeys.all, "newArrived"] as const,
+  trending_sneakers: () => [...productKeys.all, "trending_sneakers"] as const,
+  featured_apparel: () => [...productKeys.all, "featured_apparel"] as const,
 };
 
 export function useProducts(query: BrowseQuery) {

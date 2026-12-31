@@ -59,7 +59,7 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <div className="group relative overflow-hidden rounded-xl bg-white transition-shadow hover:shadow-md">
       <Link href={`/products/${slug}`} className="block no-underline">
-        <div className="flex aspect-4/3.5 items-center justify-center bg-gray-0">
+        <div className="flex aspect-4/3 items-center justify-center bg-gray-0">
           {imageUrl ? (
             <img
               src={imageUrl}

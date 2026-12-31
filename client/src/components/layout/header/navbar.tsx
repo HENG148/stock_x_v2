@@ -11,13 +11,13 @@ export async function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b border-gray-200">
-      <div className="border-b border-gray-100 py-3">
+      <div className="border-b border-gray-100 py-1">
         <div className="max-w-360 mx-auto px-6 h-15 flex items-center gap-5">
           <Link
             href="/"
-            className="shrink-0 text-xl font-black text-[#08a05c] tracking-tight no-underline"
+            className="shrink-0 text-3xl font-extrabold text-[#08a05c] tracking-tight no-underline"
           >
-            StockX
+            Infinite.
           </Link>
           <div className="">
             <NavSearch />

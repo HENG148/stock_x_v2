@@ -12,7 +12,7 @@ export function NavbarAccount() {
 
   useEffect(() => setMounted(true), []);
 
-  if ( !mounted || !isLoading) return <NavbarAccountSkeleton />;
+  if ( !mounted || isLoading) return <NavbarAccountSkeleton />;
 
   if (!user) {
     return (

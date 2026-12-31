@@ -9,6 +9,7 @@ export interface ProductDetailData {
   categoryId: string | null;
   category: { id: string; name: string; slug: string } | null;
   name: string;
+  subtitle?: string | null;
   brand: string | null;
   sku: string | null;
   slug: string;

@@ -39,7 +39,7 @@ export default function CategoryBarLinks({ links }: { links: BarLink[] }) {
               key={link.href}
               href={link.href}
               aria-current={active ? 'page' : undefined}
-              className={`shrink-0 py-3 text-[14.5px] whitespace-nowrap no-underline border-b-2 transition-colors ${tone}`}
+              className={`shrink-0 py-3 text-[15px] whitespace-nowrap no-underline border-b-2 transition-colors ${tone}`}
             >
               {link.label}
             </Link>

@@ -9,13 +9,13 @@ export default function NewArrived() {
   const hadMore = (data?.pagination.total ?? 0) > (data?.items.length ?? 0);
   return (
     <RecommendLayout
-      title="New Arrived"
+      title="New Arrivals"
       tooltip="New Arrived product are fresh to the stockX marketplace and getting attention."
       seeAllHref={hadMore ? "/browse?section=new-arrived" : undefined}
     >
       {isLoading && <p className="text-sm text-gray-500">Loading</p>}
       {isError && <p className="text-sm text-red-600">Could not load a new arrived products.</p>}
       {data && data.items.length > 0 && <ProductRow products={data.items} />}
-      </RecommendLayout>
+    </RecommendLayout>
   )
 }
